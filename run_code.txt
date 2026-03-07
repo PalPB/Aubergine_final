@@ -1,0 +1,83 @@
+📋 Prerequisites
+Python 3.9+ installed.
+Node.js (v18+) and npm installed.
+A Google Gemini API Key (for AI features).
+1️⃣ Extract and Prepare
+Extract the ZIP file to a folder (e.g., C:\Aubergine).
+Open your terminal/command prompt and navigate to that folder.
+2️⃣ Setup Backend (The Engine)
+The backend handles the data processing, ML anomaly detection, and AI analytics.
+
+Navigate to backend:
+bash
+cd backend
+Create a Virtual Environment:
+bash
+python -m venv venv
+Activate it:
+Windows: .\venv\Scripts\activate
+Mac/Linux: source venv/bin/activate
+Install Dependencies:
+bash
+pip install -r requirements.txt
+Configure API Key:
+Inside the backend folder, create a file named 
+
+.env
+.
+Add your Gemini key: GEMINI_API_KEY=your_key_here
+Initialize Database & Start:
+The system will automatically create the database and attempt to load data from 
+
+csv_files
+ on the first run.
+bash
+uvicorn main:app --reload
+System should now be live at http://localhost:8000
+3️⃣ Setup Frontend (The Dashboard)
+The frontend is a React-based real-time dashboard.
+
+Open a NEW terminal (keep the backend running) and navigate to the project root.
+Navigate to frontend:
+bash
+cd frontend
+Install Dependencies:
+bash
+npm install
+Start Development Server:
+bash
+npm run dev
+View the App: Open http://localhost:5173 in your browser.
+4️⃣ Data Population (If Dashboard is Empty)
+Since the ZIP excluded the 260MB database to save space, you might see an empty dashboard at first.
+
+Auto-populate: The backend 
+
+main.py
+ looks into the 
+
+csv_files
+ folder on startup. If you have CSVs there, it will load them automatically.
+Manual Populate: You can run the population script from the root directory:
+bash
+python manual_populate.py
+Live Simulation: While the app is running, click the "Generate Mock Data" button in the dashboard or send a POST request to http://localhost:8000/api/simulator/generate to see real-time chart updates.
+🐳 Alternative: Run with Docker
+If you have Docker installed, you can skip the steps above and just run:
+
+bash
+docker-compose up --build
+This will automatically set up both the backend and frontend in containers.
+
+🛠 Troubleshooting
+Port Conflict: If port 5173 or 8000 is taken, Vite/Uvicorn will tell you. Close other apps or change the ports in 
+
+vite.config.js
+ or the launch command.
+Missing Data: Ensure the 
+
+csv_files
+ folder contains at least one .csv file if you want the "Auto-populate" to work.
+AI Suggestions not working: Double-check your GEMINI_API_KEY in 
+
+backend/.env
